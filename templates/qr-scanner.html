@@ -211,20 +211,27 @@
     }
     
     updateStatus("processing image...");
-    const url = URL.createObjectURL(file);
-    const img = new Image();
+    const reader = new FileReader();
     
-    img.onload = () => {
-      decodeImage(img);
-      URL.revokeObjectURL(url);
+    reader.onload = (e) => {
+      const img = new Image();
+      
+      img.onload = () => {
+        decodeImage(img);
+      };
+      
+      img.onerror = () => {
+        updateStatus("failed to load image", "error");
+      };
+      
+      img.src = e.target.result;
     };
     
-    img.onerror = () => {
-      updateStatus("failed to load image", "error");
-      URL.revokeObjectURL(url);
+    reader.onerror = () => {
+      updateStatus("failed to read file", "error");
     };
     
-    img.src = url;
+    reader.readAsDataURL(file);
   }
 
   fileInput.onchange = e => {
