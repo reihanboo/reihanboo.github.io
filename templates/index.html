@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1 class="title">
+  at least this isn't a lipsum
+</h1>
+<p>
+  <a href="{{ get_url(path='@/weblogs/_index.md') }}">weblogs</a>.
+</p>
+<p>
+  <a href="{{ get_url(path='@/qr-scanner/_index.md') }}">qr-scanner</a>.
+</p>
+
+{% endblock content %}

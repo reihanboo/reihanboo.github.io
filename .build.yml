@@ -1,0 +1,19 @@
+image: alpine/edge
+packages:
+  - hut
+  - zola
+oauth: pages.sr.ht/PAGES:RW
+environment:
+  site: reihan.org
+sources:
+  - https://git.sr.ht/~reihan/reihan.org
+tasks:
+  - build: |
+      cd reihan.org
+      zola build
+  - package: |
+      cd reihan.org
+      tar -C public -cvz . > ../site.tar.gz
+  - upload: |
+      hut pages publish -d $site site.tar.gz
+

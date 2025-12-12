@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+
+  <title>{% block title %}reihan.org{% endblock title %}</title>
+  <meta name="description" content="{% block description %}reihan's web page{% endblock description %}">
+  <meta name="author" content="reihan">
+
+  <meta property="og:title" content="{% block og_title %}reihan.org{% endblock og_title %}">
+  <meta property="og:url" content="https://reihan.org/">
+  <meta property="og:description" content="{% block og_description %}reihan's web page{% endblock og_description %}">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="reihan.org">
+  <meta property="og:locale" content="en_GB">
+
+  <link rel="preload" href="/fonts/averia-serif-libre/regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/open-sans/regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/averia-serif-libre/bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/averia-serif-libre/italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/main.css">
+  
+  {% block extrahead %}{% endblock extrahead %}
+</head>
+
+<body> 
+  <section class="main" view-transition-name="main">
+    {% block content %} {% endblock content %} 
+  </section>
+  
+  {% block scripts %}{% endblock scripts %}
+  <link rel="preload" href="/fonts/open-sans/regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/raleway/regular.woff2" as="font" type="font/woff2" crossorigin>
+  <!--  <link rel="preload" href="/fonts/open-sans/bold.woff2" as="font" type="font/woff2" crossorigin> -->
+  <!--  <link rel="preload" href="/fonts/open-sans/italic.woff2" as="font" type="font/woff2" crossorigin> -->
+  
+  <!-- main stylesheet -->
+  <link rel="stylesheet" href="/css/main.css">
+</head>
+
+<body>
+  <section class="section">
+    <div class="container">
+      {% block content %} {% endblock content %}
+    </div>
+  </section>
+</body>
+
+</html>
