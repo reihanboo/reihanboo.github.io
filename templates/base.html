@@ -30,23 +30,8 @@
   <section class="main" view-transition-name="main">
     {% block content %} {% endblock content %} 
   </section>
-  
-  {% block scripts %}{% endblock scripts %}
-  <link rel="preload" href="/fonts/open-sans/regular.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/fonts/raleway/regular.woff2" as="font" type="font/woff2" crossorigin>
-  <!--  <link rel="preload" href="/fonts/open-sans/bold.woff2" as="font" type="font/woff2" crossorigin> -->
-  <!--  <link rel="preload" href="/fonts/open-sans/italic.woff2" as="font" type="font/woff2" crossorigin> -->
-  
-  <!-- main stylesheet -->
-  <link rel="stylesheet" href="/css/main.css">
-</head>
 
-<body>
-  <section class="section">
-    <div class="container">
-      {% block content %} {% endblock content %}
-    </div>
-  </section>
+  {% block scripts %}{% endblock scripts %}
 </body>
 
 </html>
