@@ -1,5 +1,5 @@
 +++
-title = "List of blog posts"
+title = "qr-scanner"
 sort_by = "date"
 template = "qr-scanner.html"
 +++
