@@ -19,15 +19,16 @@
 
   <link rel="preload" href="/fonts/averia-serif-libre/regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/open-sans/regular.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/fonts/averia-serif-libre/bold.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/fonts/averia-serif-libre/italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/open-sans/bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/open-sans/italic.woff2" as="font" type="font/woff2" crossorigin>
 
   <style>
-    {{ load_data(path="static/css/variables.css") }}
-    {{ load_data(path="static/css/base.css") }}
-    {{ load_data(path="static/css/fonts.css") }}
-    {{ load_data(path="static/css/transitions.css") }}
-    {{ load_data(path="static/css/drip.css") }}
+  {{ load_data(path="static/css/variables.css", format="plain") | safe }}
+  {{ load_data(path="static/css/base.css", format="plain") | safe }}
+  {{ load_data(path="static/css/fonts.css", format="plain") | safe }}
+  {{ load_data(path="static/css/transitions.css", format="plain") | safe }}
+  {{ load_data(path="static/css/drip.css", format="plain") | safe }}
+  {{ load_data(path="static/css/main.css", format="plain") | safe }}
   </style>
 
   <!-- damn you lighthouse -->
