@@ -4,7 +4,8 @@ description = "and some tips for future studies"
 date = "2025-01-13"
 pubDate = "Jan 13 2025"
 updatedDate = "Jan 13 2025"
-tags = "[uni]"
+[taxonomies]
+tags = ["uni"]
 +++
 
 Safe to say it went to ~~shit~~. I didn't feel confident in ANY subjects other than Linear Algebra and that's because I studied for like 4 days before that finals exam. Other than that? Nil confidence LOL. I think I'm more confident in my midterm than in this finals. Anyway, even though it went to shit, this _is_ my first finals in uni. I learnt a lot of stuff that is more local at my uni since the advice I've read online focuses more on how finals is in general. I guess here are some of my takeaways from **my** finals.

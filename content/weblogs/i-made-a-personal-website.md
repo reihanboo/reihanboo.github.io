@@ -4,7 +4,8 @@ description = "and my stack of choice"
 date = "2025-01-05"
 pubDate = "Jan 5 2025"
 updatedDate = "Feb 28 2025"
-tags = "[personal website, tech]"
+[taxonomies]
+tags = ["site", "tech"]
 +++
 
 > [!CAUTION]
