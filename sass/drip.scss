@@ -1,0 +1,37 @@
+:root {
+  --bg: #EBDBB2;
+  --text: #654735;
+  --heading: #C35E0A;
+  --link: #4C7A5D;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #171819;
+    --text: #CAB591;
+    --heading: #E1864C;
+    --link: #89B482;
+  }
+}
+
+html {
+  background: var(--bg);
+  color: var(--text);
+}
+
+main {
+  max-width: 75ch;
+  margin-inline: auto;
+  padding: 0 1rem;
+}
+
+h1 { font-size: 2rem; }
+
+h1, h2, h3, h4, h5, h6 {
+  color: var(--heading);
+}
+
+a {
+  color: var(--link);
+}
+
