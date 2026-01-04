@@ -42,7 +42,7 @@ a {
 
 a[href^="http://"],
 a[href^="https://"],
-a[href^="//"]:not([href^="//reihan.org"]) {
+a[href^="//"]:not([href^="https://reihan.org"]) {
   position:relative;
   padding-right:0.9em
 }
@@ -62,13 +62,13 @@ a[href^="//"]::after {
   pointer-events:none
 }
 
-a[href^="//reihan.org"]::after,
+a[href^="https://reihan.org"]::after,
 a[href*="127.0.0.1"]::after,
 a[href*="localhost"]::after {
   display:none
 }
 
-a[href^="//reihan.org"],
+a[href^="https://reihan.org"],
 a[href*="127.0.0.1"],
 a[href*="localhost"] {
   padding-right:0
