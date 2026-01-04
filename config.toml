@@ -23,5 +23,6 @@ highlight_code = true
 menu = [
   { name = "home", url = "/" },
   { name = "weblogs", url = "/weblogs/" },
-  { name = "about", url = "/about/" }
+  { name = "about", url = "/about/" },
+  { name = "guestbook", url = "https://reihan.atabook.org/" }
 ]

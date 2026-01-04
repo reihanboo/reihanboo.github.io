@@ -42,6 +42,17 @@
   </main>
 
   {% block scripts %}{% endblock scripts %}
+
+  <script>
+    document.querySelectorAll('a[href^="http://"], a[href^="https://"], a[href^="//"]').forEach(link => {
+      if (!link.href.includes('reihan.org') && 
+          !link.href.includes('127.0.0.1') && 
+          !link.href.includes('localhost')) {
+        link.setAttribute('target', '_blank');
+        link.setAttribute('rel', 'noopener noreferrer');
+      }
+    });
+  </script>
 </body>
 
 </html>
