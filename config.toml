@@ -20,4 +20,8 @@ taxonomies = [
 highlight_code = true
 
 [extra]
-# hi
+menu = [
+  { name = "home", url = "/" },
+  { name = "weblogs", url = "/weblogs/" },
+  { name = "about", url = "/about/" }
+]

@@ -1,6 +1,13 @@
 .navigation {
   display: flex;
   list-style: none;
-  padding: 0;
-  margin: 0;
+  max-width: 75ch;
+  padding: 0 1rem;
+  margin: 0 auto;
+  gap: 1ch;
+}
+
+nav { 
+  border-bottom: 1px solid #3C3836;
+  width: 100%;
 }

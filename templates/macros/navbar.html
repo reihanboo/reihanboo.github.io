@@ -1,0 +1,12 @@
+{% macro navbar(current_path) %}
+<nav>
+  <ul class="navigation">
+    {% for item in config.extra.menu %}
+      <li class="{% if current_path == item.url %}active{% endif %}">
+        <a href="{{ item.url }}">{{ item.name }}</a>
+      </li>
+    {% endfor %}
+  </ul>
+</nav>
+{% endmacro %}
+
