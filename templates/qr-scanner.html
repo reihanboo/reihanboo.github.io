@@ -36,6 +36,7 @@
 
   <section>
     <p>
+      <button id="cameraBtn">scan with camera</button>
       <button id="openBtn" disabled>open</button>
       <button id="copyBtn" disabled>copy</button>
       <button id="saveBtn" disabled>save to history</button>
@@ -72,6 +73,21 @@
   </details>
 </footer>
 
+<!-- Camera Modal -->
+<div id="cameraModal" class="modal" style="display:none; position:fixed; z-index:1000; left:0; top:0; width:100%; height:100%; background-color:rgba(0,0,0,0.8); align-items:center; justify-content:center;">
+  <div class="modal-content" style="background:var(--bg); padding:1.5rem; border-radius:8px; max-width:90%; width:500px; position:relative; box-shadow: 0 4px 20px rgba(0,0,0,0.5);">
+    <button id="closeModal" style="position:absolute; right:10px; top:10px; background:none; border:none; color:var(--text); font-size:1.5rem; cursor:pointer;">&times;</button>
+    <h2 style="margin-top:0;">scanning...</h2>
+    <div style="position:relative; overflow:hidden; border-radius:4px; aspect-ratio:1/1; background:#000;">
+      <video id="video" style="width:100%; height:100%; object-fit:cover;"></video>
+      <canvas id="overlay" style="position:absolute; top:0; left:0; width:100%; height:100%; pointer-events:none;"></canvas>
+    </div>
+    <p style="text-align:center; margin-top:1rem;">
+      <small>point your camera at a qr code</small>
+    </p>
+  </div>
+</div>
+
 <canvas id="canvas" hidden></canvas>
 {% endblock content %}
 
@@ -84,11 +100,22 @@
   const openBtn = document.getElementById('openBtn');
   const copyBtn = document.getElementById('copyBtn');
   const saveBtn = document.getElementById('saveBtn');
+  const cameraBtn = document.getElementById('cameraBtn');
   const historyEl = document.getElementById('history');
   const clearHistoryBtn = document.getElementById('clearHistory');
   const autoSaveChk = document.getElementById('autoSave');
   const canvas = document.getElementById('canvas');
   const ctx = canvas.getContext('2d');
+  
+  // Camera Modal Elements
+  const cameraModal = document.getElementById('cameraModal');
+  const closeModal = document.getElementById('closeModal');
+  const video = document.getElementById('video');
+  const overlay = document.getElementById('overlay');
+  const octx = overlay.getContext('2d');
+
+  let stream = null;
+  let scanning = false;
 
   const storageKey = "qr_history";
 
@@ -197,12 +224,80 @@
     
     if (code && code.data) {
       handleDecoded(code.data);
+      return true;
     } else {
       updateStatus("no qr code found in image", "error");
       resultEl.textContent = "-";
       openBtn.disabled = copyBtn.disabled = saveBtn.disabled = true;
+      return false;
     }
   }
+
+  async function startCamera() {
+    try {
+      stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" } });
+      video.srcObject = stream;
+      video.setAttribute("playsinline", true); // required to tell iOS safari we don't want fullscreen
+      video.play();
+      scanning = true;
+      cameraModal.style.display = "flex";
+      requestAnimationFrame(tick);
+    } catch (err) {
+      console.error(err);
+      alert("could not access camera: " + err.message);
+    }
+  }
+
+  function stopCamera() {
+    scanning = false;
+    if (stream) {
+      stream.getTracks().forEach(track => track.stop());
+    }
+    cameraModal.style.display = "none";
+  }
+
+  function tick() {
+    if (!scanning) return;
+    
+    if (video.readyState === video.HAVE_ENOUGH_DATA) {
+      overlay.height = video.videoHeight;
+      overlay.width = video.videoWidth;
+      
+      canvas.height = video.videoHeight;
+      canvas.width = video.videoWidth;
+      ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+      const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+      const code = jsQR(imageData.data, imageData.width, imageData.height, {
+        inversionAttempts: "dontInvert",
+      });
+      
+      octx.clearRect(0, 0, overlay.width, overlay.height);
+      
+      if (code) {
+        drawLine(code.location.topLeftCorner, code.location.topRightCorner, "#89B482");
+        drawLine(code.location.topRightCorner, code.location.bottomRightCorner, "#89B482");
+        drawLine(code.location.bottomRightCorner, code.location.bottomLeftCorner, "#89B482");
+        drawLine(code.location.bottomLeftCorner, code.location.topLeftCorner, "#89B482");
+        
+        handleDecoded(code.data);
+        stopCamera();
+        return; // stop ticking
+      }
+    }
+    requestAnimationFrame(tick);
+  }
+
+  function drawLine(begin, end, color) {
+    octx.beginPath();
+    octx.moveTo(begin.x, begin.y);
+    octx.lineTo(end.x, end.y);
+    octx.lineWidth = 4;
+    octx.strokeStyle = color;
+    octx.stroke();
+  }
+
+  cameraBtn.onclick = startCamera;
+  closeModal.onclick = stopCamera;
 
   function processFile(file) {
     if (!file || !file.type.startsWith('image/')) {
@@ -306,6 +401,9 @@
   window.addEventListener('keydown', (e) => {
     if (e.ctrlKey && e.key === 'v') {
       updateStatus("press ctrl+v to paste image");
+    }
+    if (e.key === "Escape" && scanning) {
+       stopCamera();
     }
   });
 
