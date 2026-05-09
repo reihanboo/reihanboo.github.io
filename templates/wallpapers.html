@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1 class="title">Wallpapers</h1>
+
+<div class="wallpaper-grid">
+  {% for page in section.pages %}
+    <div class="wallpaper-item">
+      <a href="{{ page.extra.image | safe }}" target="_blank">
+        <img src="{{ page.extra.image | safe }}" alt="{{ page.title }}" loading="lazy">
+        <div class="wallpaper-info">
+          {{ page.title }}
+        </div>
+      </a>
+    </div>
+  {% endfor %}
+</div>
+
+<style>
+.wallpaper-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 8px;
+  margin-top: 1rem;
+}
+
+.wallpaper-item {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16/9;
+  border: 1px solid var(--text);
+  background: var(--bg);
+}
+
+.wallpaper-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: grayscale(20%);
+  transition: filter 0.1s ease;
+}
+
+.wallpaper-item:hover img {
+  filter: grayscale(0%);
+}
+
+.wallpaper-info {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: var(--text);
+  color: var(--bg);
+  padding: 1px 4px;
+  font-size: 0.7rem;
+  font-family: var(--font-mono, monospace);
+  opacity: 0.9;
+}
+
+@media (max-width: 600px) {
+  .wallpaper-grid {
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 4px;
+  }
+}
+</style>
+{% endblock content %}
