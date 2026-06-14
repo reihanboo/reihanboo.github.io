@@ -1,89 +1,28 @@
-{% extends "base.html" %}
-
-{% block content %}
+{% extends "base.html" %} {% block content %}
 <h1 class="title">Projects</h1>
 
 <div class="projects-list">
   {% for page in section.pages %}
-    <div class="project-item">
-      <div class="project-main">
-        <h2 class="project-title">{{ page.title }}</h2>
-        <div class="project-meta">
-          {% if page.extra.github %}
-            <a href="{{ page.extra.github }}" target="_blank">source</a>
-          {% endif %}
-          {% if page.extra.demo %}
-            | <a href="{{ page.extra.demo }}" target="_blank">demo</a>
-          {% endif %}
-          {% if page.taxonomies.tags %}
-            | <span class="project-tags">
-              {% for tag in page.taxonomies.tags %}
-                {{ tag }}{% if not loop.last %}, {% endif %}
-              {% endfor %}
-            </span>
-          {% endif %}
-        </div>
-      </div>
-      <div class="project-summary">
-        {{ page.content | safe | striptags | truncate(length=120) }}
+  <div class="project-item">
+    <div class="project-main">
+      <h2 class="project-title">{{ page.title }}</h2>
+      <div class="project-meta">
+        {% if page.extra.github %}
+        <a href="{{ page.extra.github }}" target="_blank">source</a>
+        {% endif %} {% if page.extra.demo %} |
+        <a href="{{ page.extra.demo }}" target="_blank">demo</a> {% endif %} {%
+        if page.taxonomies.tags %} |
+        <span class="project-tags">
+          {% for tag in page.taxonomies.tags %} {{ tag }}{% if not loop.last %},
+          {% endif %} {% endfor %}
+        </span>
+        {% endif %}
       </div>
     </div>
+    <div class="project-summary">
+      {{ page.content | safe | striptags | truncate(length=120) }}
+    </div>
+  </div>
   {% endfor %}
 </div>
-
-<style>
-.projects-list {
-  display: flex;
-  flex-direction: column;
-  margin-top: 1rem;
-  border-top: 1px solid var(--text);
-}
-
-.project-item {
-  padding: 8px 0;
-  border-bottom: 1px solid var(--text);
-}
-
-.project-main {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 1rem;
-}
-
-.project-title {
-  margin: 0;
-  font-size: 1.1rem;
-  font-family: var(--font-heading);
-}
-
-.project-meta {
-  font-size: 0.8rem;
-  font-family: var(--font-mono, monospace);
-  color: var(--text-muted, #777);
-}
-
-.project-links a {
-  color: var(--link);
-  text-decoration: underline;
-}
-
-.project-tags {
-  color: var(--heading);
-}
-
-.project-summary {
-  font-size: 0.85rem;
-  margin-top: 4px;
-  line-height: 1.4;
-  color: var(--text);
-}
-
-@media (max-width: 600px) {
-  .project-main {
-    flex-direction: column;
-    gap: 2px;
-  }
-}
-</style>
 {% endblock content %}

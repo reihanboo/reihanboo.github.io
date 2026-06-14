@@ -1,0 +1,78 @@
+.reading-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1rem;
+  font-size: 0.85rem;
+}
+
+.reading-table th,
+.reading-table td {
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  padding: 4px 10px;
+  text-align: left;
+}
+
+.reading-table th {
+  background: transparent;
+  color: var(--text);
+  font-family: var(--font-mono, monospace);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  border-bottom: 2px solid var(--text);
+}
+
+.status-tag {
+  font-family: var(--font-mono, monospace);
+  font-size: 0.8rem;
+}
+
+.status-reading {
+  color: #89b482;
+  font-weight: bold;
+}
+
+.status-finished {
+  color: #4c7a5d;
+}
+
+.status-planned {
+  color: #999;
+}
+
+.progress-mini {
+  display: block;
+  width: 100%;
+  max-width: 100px;
+  height: 4px;
+  background: rgba(0, 0, 0, 0.05);
+}
+
+.progress-bar-mini {
+  height: 100%;
+  width: var(--progress, 0%);
+  background: var(--link);
+}
+
+@media (prefers-color-scheme: dark) {
+  .reading-table th,
+  .reading-table td {
+    border-color: rgba(255, 255, 255, 0.1);
+  }
+
+  .reading-table th {
+    border-bottom-color: var(--text);
+  }
+
+  .progress-mini {
+    background: rgba(255, 255, 255, 0.05);
+  }
+}
+
+@media (max-width: 600px) {
+  .reading-table th:nth-child(2),
+  .reading-table td:nth-child(2),
+  .reading-table th:nth-child(4),
+  .reading-table td:nth-child(4) {
+    display: none;
+  }
+}

@@ -1,0 +1,53 @@
+.projects-list {
+  display: flex;
+  flex-direction: column;
+  margin-top: 1rem;
+  border-top: 1px solid var(--text);
+}
+
+.project-item {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--text);
+}
+
+.project-main {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+}
+
+.project-title {
+  margin: 0;
+  font-size: 1.1rem;
+  font-family: var(--font-heading);
+}
+
+.project-meta {
+  font-size: 0.8rem;
+  font-family: var(--font-mono, monospace);
+  color: var(--text-muted, #777);
+}
+
+.project-links a {
+  color: var(--link);
+  text-decoration: underline;
+}
+
+.project-tags {
+  color: var(--heading);
+}
+
+.project-summary {
+  font-size: 0.85rem;
+  margin-top: 4px;
+  line-height: 1.4;
+  color: var(--text);
+}
+
+@media (max-width: 600px) {
+  .project-main {
+    flex-direction: column;
+    gap: 2px;
+  }
+}

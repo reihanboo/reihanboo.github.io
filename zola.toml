@@ -20,7 +20,6 @@ theme = "catppuccin-mocha"
 menu = [
   { name = "home", url = "/" },
   { name = "weblogs", url = "/weblogs/" },
-  { name = "wallpapers", url = "/wallpapers/" },
   { name = "novels", url = "/novels/" },
   { name = "projects", url = "/projects/" },
   { name = "about", url = "/about/" },

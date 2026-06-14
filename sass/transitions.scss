@@ -1,3 +1,32 @@
 @view-transition {
   navigation: auto;
 }
+
+// Prevent white flash during page transitions.
+// The old page stays fully visible while the new page fades in on top,
+// and all transition layers use the site background so nothing
+// transparent ever shows through.
+::view-transition {
+  background-color: var(--bg);
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+  background-color: var(--bg);
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 2;
+  animation: vt-fade-in 0.25s ease;
+}
+
+@keyframes vt-fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}

@@ -4,7 +4,7 @@ date = 2026-04-16
 [taxonomies]
 tags = ["Zola", "Sass", "HTML/CSS"]
 [extra]
-github = "https://github.com/reihan/site"
+github = "https://git.sr.ht/~reihan/reihan.org"
 demo = "https://reihan.org"
 +++
 

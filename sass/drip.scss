@@ -36,10 +36,6 @@ a {
   color: var(--link);
 }
 
-a {
-  color:var(--link)
-}
-
 a[href^="http://"],
 a[href^="https://"],
 a[href^="//"]:not([href^="https://reihan.org"]) {

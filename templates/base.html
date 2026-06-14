@@ -1,4 +1,4 @@
-{% import "macros/navbar.html" as nav %} 
+{% import "macros/navbar.html" as nav %}
 
 <!DOCTYPE html>
 <html lang="en">
@@ -12,7 +12,7 @@
   <meta name="author" content="reihan">
 
   <meta property="og:title" content="{% block og_title %}reihan.org{% endblock og_title %}">
-  <meta property="og:url" content="https://reihan.org/">
+  <meta property="og:url" content="{{ current_url | default(value=config.base_url) | safe }}">
   <meta property="og:description" content="{% block og_description %}reihan's web page{% endblock og_description %}">
 
   <meta property="og:type" content="website">
@@ -25,12 +25,13 @@
   <link rel="preload" href="/fonts/open-sans/regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/open-sans/bold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/open-sans/italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/open-sans/bold-italic.woff2" as="font" type="font/woff2" crossorigin>
 
   <link rel="stylesheet" href="{{ get_url(path="main.css", cachebust=true) | safe }}">
 
   <!-- damn you lighthouse -->
-  <!-- <link rel="stylesheet" href="/css/main.css"> --> 
-   
+  <!-- <link rel="stylesheet" href="/css/main.css"> -->
+
   {% block extrahead %}{% endblock extrahead %}
 </head>
 
@@ -38,15 +39,15 @@
   {{ nav::navbar(current_path=current_path) }}
 
   <main view-transition-name="main">
-    {% block content %} {% endblock content %} 
+    {% block content %} {% endblock content %}
   </main>
 
   {% block scripts %}{% endblock scripts %}
 
   <script>
     document.querySelectorAll('a[href^="http://"], a[href^="https://"], a[href^="//"]').forEach(link => {
-      if (!link.href.includes('reihan.org') && 
-          !link.href.includes('127.0.0.1') && 
+      if (!link.href.includes('reihan.org') &&
+          !link.href.includes('127.0.0.1') &&
           !link.href.includes('localhost')) {
         link.setAttribute('target', '_blank');
         link.setAttribute('rel', 'noopener noreferrer');
