@@ -5,9 +5,20 @@
   padding: 0 1rem;
   margin: 0 auto;
   gap: 1ch;
+
+  overflow-x: auto;
+  white-space: nowrap;
+  -webkit-overflow-scrolling: touch;
+
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+
+  height: 2.5vh;
 }
 
-nav { 
+nav {
   border-bottom: 1px solid;
   width: 100%;
 }

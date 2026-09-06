@@ -15,6 +15,10 @@ h1, h2, h3, h4, h5, h6 {
   margin-bottom: 0.4em;
 }
 
+body {
+  min-height: 97.5vh;
+}
+
 .about-corner-image {
   position: fixed;
   right: 2rem;
@@ -26,4 +30,21 @@ h1, h2, h3, h4, h5, h6 {
   z-index: 0;
 
   pointer-events: none;
+}
+
+.novels-corner-image {
+  position: fixed;
+  left: 2rem;
+  bottom: 0;
+
+  width: clamp(150px, 20vw, 30rem);
+  height: auto;
+
+  z-index: 0;
+
+  pointer-events: none;
+
+  transform: scaleX(-1);
+
+  padding-top: 30vh;
 }
