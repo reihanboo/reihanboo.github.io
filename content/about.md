@@ -12,8 +12,8 @@ I'm a ~first~ ~second~ ~third~ ~fourth~ fifth semester electrical engineering un
 
 ## skills
 
-- C, C++, Rust, Go, PHP, <span style="font-size: 0.5rem;">js/ts, i guess</span>
-- KiCad, Spice
+- C, C++, Rust, Go, Python, <span style="font-size: 0.5rem;">PHP, js/ts, i guess</span>
+- KiCad, Spice, FreeCAD, Autodesk Fusion
 
 ## contacts
 
