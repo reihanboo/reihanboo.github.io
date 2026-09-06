@@ -20,7 +20,7 @@
       {% for page in section.pages %}
       <tr>
         <td><strong>{{ page.title }}</strong></td>
-        <td>{{ page.extra.author | default(value='-') }}</td>
+        <td style="max-width: 15ch; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{ page.extra.author | default(value='-') }}</td>
         <td>
           <span
             class="status-tag status-{{ page.extra.status | default(value='planned') | lower }}"
