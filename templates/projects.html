@@ -1,28 +1,40 @@
-{% extends "base.html" %} {% block content %}
-<h1 class="title">projects</h1>
+{% extends "base.html" %}
 
-<div class="projects-list">
+{% block content %}
+<h1>{{ section.title }}</h1>
+
+<div class="project-list">
   {% for page in section.pages %}
-  <div class="project-item">
-    <div class="project-main">
-      <h2 class="project-title">{{ page.title }}</h2>
-      <div class="project-meta">
-        {% if page.extra.github %}
-        <a href="{{ page.extra.github }}" target="_blank">source</a>
-        {% endif %} {% if page.extra.demo %} |
-        <a href="{{ page.extra.demo }}" target="_blank">demo</a> {% endif %} {%
-        if page.taxonomies.tags %} |
-        <span class="project-tags">
-          {% for tag in page.taxonomies.tags %} {{ tag }}{% if not loop.last %},
-          {% endif %} {% endfor %}
-        </span>
-        {% endif %}
+  <article class="project">
+    <h2 class="project-title">{{ page.title }}</h2>
+
+    {% if page.content %}
+    <div class="project-desc">{{ page.content | safe }}</div>
+    {% endif %}
+
+    <dl class="project-meta">
+      <div class="meta-row">
+        <dt>tags</dt>
+        <dd>{% for tag in page.taxonomies.tags %}{{ tag }}{% if not loop.last %}, {% endif %}{% endfor %}</dd>
       </div>
-    </div>
-    <div class="project-summary">
-      {{ page.content | safe | striptags | truncate(length=120) }}
-    </div>
-  </div>
+      <div class="meta-row">
+        <dt>links</dt>
+        <dd>
+          {% if page.extra.isClosedSource %}
+            <span class="closed">closed source</span>
+          {% elif page.extra.github %}
+            <a href="{{ page.extra.github }}" target="_blank" rel="noopener">source</a>
+          {% endif %}
+          {% if page.extra.demo %}
+            <a href="{{ page.extra.demo }}" target="_blank" rel="noopener">demo</a>
+          {% endif %}
+          {% if page.extra.redirect %}
+            <a href="{{ get_url(path=page.extra.redirect) }}" target="_blank" rel="noopener">{{ page.extra.redirectLabel | default(value="more") }}</a>
+          {% endif %}
+        </dd>
+      </div>
+    </dl>
+  </article>
   {% endfor %}
 </div>
 {% endblock content %}

@@ -8,4 +8,4 @@ github = "https://git.sr.ht/~reihan/reihan.org"
 demo = "https://reihan.org"
 +++
 
-My personal website built with Zola.
+My personal website built with Zola

@@ -1,53 +1,80 @@
-.projects-list {
-  display: flex;
-  flex-direction: column;
-  margin-top: 1rem;
-  border-top: 1px solid var(--text);
+$projects-text: #d8d3c5;
+$projects-muted: #7d8a78;
+$projects-green: #9cbb8c;
+$projects-orange: #e0935c;
+$projects-border: #3c3836;
+
+.project-list {
+  margin-top: 1.5rem;
 }
 
-.project-item {
-  padding: 8px 0;
-  border-bottom: 1px solid var(--text);
-}
+.project {
+  padding: 1.25rem 0;
+  border-top: 1px dashed $projects-border;
 
-.project-main {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 1rem;
+  &:first-child {
+    border-top: none;
+    padding-top: 0;
+  }
 }
 
 .project-title {
-  margin: 0;
+  margin: 0 0 0.35rem;
+  color: $projects-orange;
   font-size: 1.1rem;
-  font-family: var(--font-heading);
+}
+
+.project-desc {
+  color: $projects-text;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  // max-width: 60ch;
+
+  p {
+    margin: 0;
+  }
 }
 
 .project-meta {
-  font-size: 0.8rem;
-  font-family: var(--font-mono, monospace);
-  color: var(--text-muted, #777);
-}
-
-.project-links a {
-  color: var(--link);
-  text-decoration: underline;
-}
-
-.project-tags {
-  color: var(--heading);
-}
-
-.project-summary {
+  margin: 0.75rem 0 0;
+  font-family: monospace;
   font-size: 0.85rem;
-  margin-top: 4px;
-  line-height: 1.4;
-  color: var(--text);
-}
 
-@media (max-width: 600px) {
-  .project-main {
-    flex-direction: column;
-    gap: 2px;
+  .meta-row {
+    display: flex;
+    gap: 0.75rem;
+    margin-top: 0.25rem;
+
+    &:first-child {
+      margin-top: 0;
+    }
+  }
+
+  dt {
+    flex: 0 0 3.5rem;
+    color: $projects-muted;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+
+  dd {
+    margin: 0;
+    color: $projects-text;
+
+    a {
+      color: $projects-green;
+      text-decoration: none;
+      margin-right: 0.75rem;
+
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+
+    .closed {
+      color: $projects-muted;
+      font-style: italic;
+      margin-right: 0.75rem;
+    }
   }
 }

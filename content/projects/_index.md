@@ -1,8 +1,5 @@
 +++
-title = "Projects"
-template = "projects.html"
+title = "projects"
 sort_by = "date"
-transparent = true
+template = "projects.html"
 +++
-
-A collection of projects I've worked on.
