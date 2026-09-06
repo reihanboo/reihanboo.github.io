@@ -4,7 +4,7 @@ sort_by = "date"
 template = "about.html"
 +++
 
-I'm a ~first~ ~second~ ~third~ fourth semester electrical engineering undergraduate that likes to tinker with both hardware and software... seriously.
+I'm a ~first~ ~second~ ~third~ ~fourth~ fifth semester electrical engineering undergraduate that likes to tinker with both hardware and software... seriously.
 
 <!-- could be more appropriate to put it on /now -->
 <!-- ## what I'm working on -->
@@ -19,4 +19,3 @@ I'm a ~first~ ~second~ ~third~ fourth semester electrical engineering undergradu
 
 - You can mail me at [whenautumnend@gmail.com](mailto:whenautumnend@gmail.com) <sub>(checked daily !)</sub>.
 - [Sourcehut](https://git.sr.ht/~reihan/) (primary) or [Github](https://github.com/reihanboo) (mirror or collab)
-

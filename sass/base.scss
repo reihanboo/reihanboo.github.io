@@ -14,3 +14,16 @@ h1, h2, h3, h4, h5, h6 {
   margin-top: 0.6em;
   margin-bottom: 0.4em;
 }
+
+.about-corner-image {
+  position: fixed;
+  right: 2rem;
+  bottom: 0;
+
+  width: clamp(200px, 30vw, 40rem);
+  height: auto;
+
+  z-index: 0;
+
+  pointer-events: none;
+}

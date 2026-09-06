@@ -2,13 +2,18 @@
 
 {% block content %}
 
-<h1 class="title">
-  {{ page.title }}
-</h1>
+<div class="about-page-container" style="position: relative;">
 
-<section>
-  {{ page.content | safe }}
-</section>
+  <h1 class="title">
+    {{ page.title }}
+  </h1>
+
+  <section style="position: relative; z-index: 2;">
+    {{ page.content | safe }}
+  </section>
+
+  <img class="about-corner-image" src="/images/mail.png" alt="">
+
+</div>
 
 {% endblock content %}
-
