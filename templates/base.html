@@ -1,5 +1,3 @@
-{% import "macros/navbar.html" as nav %}
-
 <!DOCTYPE html>
 <html lang="en">
 
@@ -36,7 +34,7 @@
 </head>
 
 <body>
-  {{ nav::navbar(current_path=current_path) }}
+  {{<navbar current_path={current_path} menu={config.extra.menu} />}}
 
   <main view-transition-name="main">
     {% block content %} {% endblock content %}
