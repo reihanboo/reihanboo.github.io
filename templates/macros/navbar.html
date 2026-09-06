@@ -1,12 +1,11 @@
-{% macro navbar(current_path) %}
+{% component navbar(current_path, menu) %}
 <nav>
   <ul class="navigation">
-    {% for item in config.extra.menu %}
+    {% for item in menu %}
       <li class="{% if current_path == item.url %}active{% endif %}">
         <a href="{{ item.url }}">{{ item.name }}</a>
       </li>
     {% endfor %}
   </ul>
 </nav>
-{% endmacro %}
-
+{% endcomponent navbar %}
