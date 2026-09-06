@@ -8,7 +8,7 @@
       <th>Author</th>
       <th>Status</th>
       <th>Progress</th>
-      <th>Rating</th>
+      <th>Redirect</th>
     </tr>
   </thead>
   <tbody>
@@ -33,7 +33,11 @@
         </div>
         {% else %} - {% endif %}
       </td>
-      <td>{{ page.extra.rating | default(value='-') }}/10</td>
+      <td>
+        {% if page.extra.redirect %}
+        <a href="{{ page.extra.redirect }}">{{ page.extra.redirect_type }}</a>
+        {% else %} - {% endif %}
+      </td>
     </tr>
     {% endfor %}
   </tbody>
