@@ -2,9 +2,8 @@
 title = "i made a personal website!"
 description = "and my stack of choice"
 date = "2025-01-05"
-pubDate = "Jan 5 2025"
+displayPubDate = "Jan 5 2025"
 updatedDate = "Feb 28 2025"
-[taxonomies]
 tags = ["site", "tech"]
 +++
 
@@ -23,3 +22,5 @@ Another tech I use is [codeberg.org](//codeberg.org). That's where I store my so
 Also, I think there is no similar feature (what I mean is a simple tweet-like feature) in spacehey like [status.cafe](//status.cafe) (awesome website btw) which just means I'll continue using status.cafe and I don't think there is an API here as well, so I won't be able to fetch stuff I write here. Did a bit of research and saw a reddit post from 3 years ago asking the same question and the answer is no. But I did come across an interesting concept- [POSSE](https://indieweb.org/POSSE)- which I probably wouldn't use just because that sounds like a pain and it sounds like a paid service (100k business idea here)
 
 Okay let's stop writing. I have to study for my finals. I'm not a psychologist or anything I'm barely a person but I think the reason I wrote this blog post is because I want to avoid studying. :crying_sobbing:
+
+Update for 2026-11-27: I changed to Hugo, ehe

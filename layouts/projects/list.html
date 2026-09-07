@@ -1,0 +1,38 @@
+{{ define "main" }}
+<h1>{{ .Title }}</h1>
+
+<div class="project-list">
+  {{ range .Pages.ByDate.Reverse }}
+  <article class="project">
+    <h2 class="project-title">{{ .Title }}</h2>
+
+    {{ with .Content }}
+    <div class="project-desc">{{ . }}</div>
+    {{ end }}
+
+    <dl class="project-meta">
+      <div class="meta-row">
+        <dt>tags</dt>
+        <dd>{{ delimit .Params.tags ", " }}</dd>
+      </div>
+      <div class="meta-row">
+        <dt>links</dt>
+        <dd>
+          {{ if .Params.extra.isclosedsource }}
+            <span class="closed">closed source</span>
+          {{ else if .Params.extra.github }}
+            <a href="{{ .Params.extra.github }}" target="_blank" rel="noopener">source</a>
+          {{ end }}
+          {{ with .Params.extra.demo }}
+            <a href="{{ . }}" target="_blank" rel="noopener">demo</a>
+          {{ end }}
+          {{ if .Params.extra.redirect }}
+            <a href="{{ .Params.extra.redirect | absURL }}" target="_blank" rel="noopener">{{ .Params.extra.redirectLabel | default "more" }}</a>
+          {{ end }}
+        </dd>
+      </div>
+    </dl>
+  </article>
+  {{ end }}
+</div>
+{{ end }}

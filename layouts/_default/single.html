@@ -1,0 +1,26 @@
+{{ define "main" }}
+{{ if eq .File.BaseFileName "about" }}
+<div class="about-page-container" style="position: relative;">
+
+  <h1 class="title">
+    {{ .Title }}
+  </h1>
+
+  <section style="position: relative; z-index: 2;">
+    {{ .Content }}
+  </section>
+
+  <img class="about-corner-image" src="/images/mail-compressed.webp" alt="" fetchpriority="high">
+
+</div>
+{{ else if eq .Section "novels" }}
+<h1 class="title">
+  {{ .Title }}
+</h1>
+<p class="subtitle"><strong>{{ .Date.Format "2006-01-02" }}</strong></p>
+{{ .Content }}
+{{ else }}
+<h1 class="title">{{ .Title }}</h1>
+{{ .Content }}
+{{ end }}
+{{ end }}

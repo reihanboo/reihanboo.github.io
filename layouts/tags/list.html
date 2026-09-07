@@ -1,0 +1,7 @@
+{{ define "main" }}
+<ul>
+  {{ range .Data.Terms.Alphabetical }}
+    <li><a href="{{ .Page.RelPermalink }}">{{ .Page.Title }} ({{ .Count }})</a></li>
+  {{ end }}
+</ul>
+{{ end }}

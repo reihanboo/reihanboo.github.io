@@ -2,9 +2,8 @@
 title = "reflecting on my first semester finals"
 description = "and some tips for future studies"
 date = "2025-01-13"
-pubDate = "Jan 13 2025"
+displayPubDate = "Jan 13 2025"
 updatedDate = "Jan 13 2025"
-[taxonomies]
 tags = ["uni"]
 +++
 

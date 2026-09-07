@@ -1,0 +1,9 @@
+<nav>
+  <ul class="navigation">
+    {{ range .Site.Params.menu }}
+      <li class="{{ if eq $.RelPermalink .url }}active{{ end }}">
+        <a href="{{ .url }}">{{ .name }}</a>
+      </li>
+    {{ end }}
+  </ul>
+</nav>

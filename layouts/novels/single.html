@@ -1,0 +1,10 @@
+{{ define "main" }}
+<article class="novel-review">
+  <h1 class="title">{{ .Title }}</h1>
+  <p class="subtitle">
+    <strong>{{ .Date.Format "2006-01-02" }}</strong>
+    {{ with .Params.extra.author }} · {{ . }}{{ end }}
+  </p>
+  {{ .Content }}
+</article>
+{{ end }}

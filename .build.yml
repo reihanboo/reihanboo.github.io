@@ -1,7 +1,7 @@
 image: alpine/edge
 packages:
   - hut
-  - zola
+  - hugo
 oauth: pages.sr.ht/PAGES:RW
 environment:
   site: reihan.org
@@ -10,7 +10,7 @@ sources:
 tasks:
   - build: |
       cd reihan.org
-      zola build
+      hugo --minify
   - package: |
       cd reihan.org
       tar -C public -cvz . > ../site.tar.gz

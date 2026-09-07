@@ -1,0 +1,31 @@
+baseURL = 'https://reihan.org/'
+locale = 'en-us'
+title = 'reihan.org'
+enableRobotsTXT = true
+disableHugoGeneratorInject = true
+
+[taxonomies]
+  tag = 'tags'
+
+[params]
+  [[params.menu]]
+    name = 'home'
+    url = '/'
+  [[params.menu]]
+    name = 'weblogs'
+    url = '/weblogs/'
+  [[params.menu]]
+    name = 'novels'
+    url = '/novels/'
+  [[params.menu]]
+    name = 'projects'
+    url = '/projects/'
+  [[params.menu]]
+    name = 'about'
+    url = '/about/'
+  [[params.menu]]
+    name = 'guestbook'
+    url = 'https://reihan.atabook.org/'
+
+[markup.goldmark.renderer]
+  unsafe = true

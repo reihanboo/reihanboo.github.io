@@ -5,7 +5,7 @@ date = 2026-09-05
 author = "Uketsu"
 status = "Finished"
 redirect_type = "review"
-redirect = "strange-houses"
+redirect = "novels/strange-houses"
 +++
 
 It's good.
@@ -15,3 +15,5 @@ I mean, I do think Uketsu (the author) has been charmed by Yuzuki (the sister), 
 And yes, the family targeted Uketsu on purpose, from the start. Their reasoning and alibi(s) are too tight. It leaves no room for anyone alive to be implicated for any prison time. 
 
 Why I think Uketsu's been charmed is that glove analogy given by Kurihara (the architect friend); and has he ever been wrong?
+
+4/7

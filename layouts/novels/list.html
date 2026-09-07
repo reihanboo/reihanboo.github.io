@@ -1,0 +1,49 @@
+{{ define "main" }}
+<div class="page-container" style="position: relative;">
+
+  <h1 class="title">reading list</h1>
+
+  <table class="reading-table" style="position: relative; z-index: 2;">
+    <thead>
+      <tr>
+        <th>Title</th>
+        <th>Author</th>
+        <th>Status</th>
+        <th>Progress</th>
+        <th>Redirect</th>
+      </tr>
+    </thead>
+    <tbody>
+      {{ range .Pages.ByDate.Reverse }}
+      <tr>
+        <td><strong>{{ .Title }}</strong></td>
+        <td style="max-width: 15ch; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{ with .Params.extra.author }}{{ . }}{{ else }}-{{ end }}</td>
+        <td>
+          {{ $status := .Params.extra.status | default "Planned" }}
+          <span class="status-tag status-{{ lower $status }}">{{ $status }}</span>
+        </td>
+        <td class="progress-cell">
+          {{ with .Params.extra.progress }}
+          <div class="progress-mini">
+            <div class="progress-bar-mini" style="--progress: {{ . }}%"></div>
+          </div>
+          {{ else }} - {{ end }}
+        </td>
+        <td>
+          {{ $redirect := .Params.extra.redirect }}
+          {{ $hasNotes := strings.TrimSpace .Plain }}
+          {{ if $redirect }}
+          <a href="{{ $redirect | absURL }}">{{ .Params.extra.redirect_type | default "review" }}</a>
+          {{ else if $hasNotes }}
+          <a href="{{ .RelPermalink }}">{{ .Params.extra.redirect_type | default "review" }}</a>
+          {{ else }} - {{ end }}
+        </td>
+      </tr>
+      {{ end }}
+    </tbody>
+  </table>
+
+  <img class="novels-corner-image" src="/images/read-compressed.webp" alt="" fetchpriority="high">
+
+</div>
+{{ end }}

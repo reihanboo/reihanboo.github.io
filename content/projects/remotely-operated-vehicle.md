@@ -1,8 +1,7 @@
 +++
 title = "remotely operated vehicle"
 date = 2026-04-16
-[taxonomies]
-tags = ["Python", "HTML/CSS/JS"]
+tags = ["Linux", "Python", "HTML/CSS/JS"]
 [extra]
 isClosedSource = true
 redirect = "weblogs/rov"
