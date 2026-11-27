@@ -1,6 +1,7 @@
 +++
 title = "remotely operated vehicle"
 date = 2026-04-16
+[taxonomies]
 tags = ["Linux", "Python", "HTML/CSS/JS"]
 [extra]
 isClosedSource = true
