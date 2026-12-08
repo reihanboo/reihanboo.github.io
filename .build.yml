@@ -2,6 +2,7 @@ image: alpine/edge
 packages:
   - hut
   - hugo
+  - nodejs
 oauth: pages.sr.ht/PAGES:RW
 environment:
   site: reihan.org
@@ -10,7 +11,7 @@ sources:
 tasks:
   - build: |
       cd reihan.org
-      hugo --minify
+      node build.js
   - package: |
       cd reihan.org
       tar -C public -cvz . > ../site.tar.gz

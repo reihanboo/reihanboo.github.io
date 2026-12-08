@@ -1,0 +1,67 @@
+{{ define "main" }}
+<h1 class="title">{{ .Title }}</h1>
+{{ with .Content }}
+<div class="music-intro">{{ . }}</div>
+{{ end }}
+
+{{ $pages := .Pages.ByDate.Reverse }}
+{{ $tags := slice }}
+{{ range $pages }}
+  {{ range .Params.tags }}
+    {{ $tags = $tags | append . }}
+  {{ end }}
+{{ end }}
+{{ $tags = uniq $tags | sort }}
+
+{{ $tagGroups := slice }}
+{{ range $tags }}
+  {{ $tagGroups = $tagGroups | append (replaceRE "-ish$" "" .) }}
+{{ end }}
+{{ $tagGroups = uniq $tagGroups | sort }}
+
+{{ if $pages }}
+<div class="music-toolbar">
+  <div class="music-filters" data-music-filters role="group" aria-label="Filter music" hidden>
+    <button class="music-filter-all" type="button" data-filter-all aria-pressed="true">all</button>
+    {{ range $tagGroups }}
+    {{ $tag := . }}
+    <div class="music-filter-pill" data-filter-group="{{ $tag }}" role="group" aria-label="{{ $tag }} tag filters">
+      <button type="button" data-filter-option data-filter-tag="{{ $tag }}" aria-label="Filter {{ $tag }}" aria-pressed="false">{{ $tag }}</button>
+      {{ if in $tags (printf "%s-ish" $tag) }}
+      <button type="button" data-filter-option data-filter-tag="{{ printf "%s-ish" $tag }}" aria-label="Filter {{ $tag }}-ish" aria-pressed="false">-ish</button>
+      {{ end }}
+    </div>
+    {{ end }}
+  </div>
+  <span class="music-filter-count" data-filter-count aria-live="polite">{{ len $pages }} items</span>
+</div>
+
+<div class="music-grid">
+  {{ range $pages }}
+  {{ $page := . }}
+  {{ $hasContent := $page.Content }}
+  <article class="music-card" data-music-entry data-tags="{{ $page.Params.tags | default (slice) | jsonify }}">
+    {{ if $hasContent }}<a class="music-card-link" href="{{ $page.RelPermalink }}">{{ end }}
+      {{ with $page.Params.cover }}
+      <img class="music-cover" src="{{ . | relURL }}" alt="{{ $page.Params.coverAlt | default (printf "Cover for %s" $page.Title) }}" width="160" height="160" loading="lazy" decoding="async">
+      {{ else }}
+      <span class="music-cover-placeholder" aria-hidden="true">no cover</span>
+      {{ end }}
+      <h2 class="music-card-title">{{ $page.Title }}{{ if $hasContent }}<span class="music-card-more" aria-hidden="true"></span>{{ end }}</h2>
+    {{ if $hasContent }}</a>{{ end }}
+    {{ with $page.Params.artist }}<p class="music-card-artist">{{ . }}</p>{{ end }}
+    {{ with $page.Params.tags }}
+    <p class="music-card-tags">{{ range $index, $tag := . }}{{ if $index }}, {{ end }}#{{ $tag }}{{ end }}</p>
+    {{ end }}
+  </article>
+  {{ end }}
+</div>
+<p class="music-no-results" data-music-empty hidden>No items match those filters.</p>
+{{ else }}
+<p>No music entries yet.</p>
+{{ end }}
+{{ end }}
+
+{{ define "scripts" }}
+{{ if .Pages }}<script src="/js/music-filter.js" defer></script>{{ end }}
+{{ end }}

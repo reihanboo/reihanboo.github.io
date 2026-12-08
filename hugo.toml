@@ -21,6 +21,9 @@ disableHugoGeneratorInject = true
     name = 'projects'
     url = '/projects/'
   [[params.menu]]
+    name = 'music'
+    url = '/music/'
+  [[params.menu]]
     name = 'about'
     url = '/about/'
   [[params.menu]]
