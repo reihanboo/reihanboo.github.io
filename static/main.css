@@ -494,3 +494,33 @@ nav {
   .music-toolbar { flex-direction: column; gap: 0.5rem; }
   .music-filter-count { margin-left: 0; }
 }
+
+.poem {
+  padding: 2rem 0;
+}
+
+.poem .stanza {
+  margin-bottom: 1.75rem;
+}
+
+.poem .stanza:last-child {
+  margin-bottom: 0;
+}
+
+.poem .verse {
+  margin-bottom: 0.75rem;
+}
+
+.poem .verse p {
+  margin: 0 !important;
+  line-height: 1.3;
+}
+
+.poem .verse small {
+  display: block;
+  font-size: 0.8em;
+  font-style: italic;
+  line-height: 1.3;
+  opacity: 0.55;
+  margin-top: 0.15rem;
+}

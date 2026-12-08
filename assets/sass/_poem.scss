@@ -1,0 +1,30 @@
+.poem {
+    padding: 2rem 0;
+    text-align: left;
+
+    .stanza {
+        margin-bottom: 2.25rem;
+
+        &:last-child {
+            margin-bottom: 0;
+        }
+    }
+
+    .verse {
+        margin-bottom: 0.75rem;
+
+        p {
+            margin: 0 !important;
+            line-height: 1.3;
+        }
+
+        small {
+            display: block;
+            font-size: 0.8em;
+            font-style: italic;
+            line-height: 1.3;
+            opacity: 0.55;
+            margin-top: 0.15rem;
+        }
+    }
+}

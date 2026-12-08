@@ -1,11 +1,59 @@
 {{ define "main" }}
-<h1 class="title">
-  at least this isn't a lipsum
+<h1 class="title" style="text-align:center; margin-bottom:3rem">
+  reihan.org
 </h1>
-<p>
-  <a href="/weblogs/">weblogs</a>.
-</p>
-<p>
-  <a href="/qr-scanner/">qr-scanner</a>.
-</p>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 1rem;">
+    <div>
+        <ul>
+            <li><a href="/weblogs">weblogs</a> - very important thoughts</li>
+            <li><a href="/novels">novels</a> - i like reading</li>
+            <li><a href="/projects">projects</a> - i make stuff</li>
+            <li><a href="/music">music</a> - i listen to bangers</li>
+            <li><a href="/about">about</a> - me</li>
+            <li><a href="https://reihan.atabook.org">guestbook</a> - write to me</li>
+        </ul>
+    </div>
+    <div class="poem" style="background-color: #1d1d1d; padding: 10px 15px">
+        <div class="stanza">
+            <div class="verse">
+                <p>Und sorge, daß dein Herze glüht</p>
+                <small>Take care your heart keeps glowing,</small>
+            </div>
+            <div class="verse">
+                <p>Und Liebe hegt und Liebe trägt,</p>
+                <small>Cherishing and bearing love</small>
+            </div>
+            <div class="verse">
+                <p>Solang ihm noch ein ander Herz</p>
+                <small>So long as another heart</small>
+            </div>
+            <div class="verse">
+                <p>In Liebe warm entgegenschlägt!</p>
+                <small>Beats warmly back in love!</small>
+            </div>
+        </div>
+
+        <div class="stanza">
+            <div class="verse">
+                <p>Und wer dir seine Brust erschließt-</p>
+                <small>And whoever opens their heart to you-</small>
+            </div>
+            <div class="verse">
+                <p>O tu ihm, was du kannst, zulieb'!</p>
+                <small>Oh, do them every kindness in your power!</small>
+            </div>
+            <div class="verse">
+                <p>Und mach' ihm jede Stunde froh,</p>
+                <small>Make each hour glad for them,</small>
+            </div>
+            <div class="verse">
+                <p>Und mach ihm keine Stunde trüb!</p>
+                <small>And leave no hour in shadow!</small>
+            </div>
+        </div>
+
+        <p style="font-size: 0.8em; text-align: right; margin-bottom: .1rem; opacity: 0.75;">- Ferdinand Freiligrath</p>
+    </div>
+</div>
 {{ end }}
